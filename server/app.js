@@ -13,7 +13,7 @@ const menus = JSON.parse(await readFile(menusPath, 'utf8'));
 const orders = JSON.parse(await readFile(ordersPath, 'utf8'));
 
 // POST로 온 JSON 본문을 req.body에 넣는 줄 (미들웨어는 DAY 51)
-app.use(express.TODO 1());
+app.use(express.json());
 
 // ① 서버 확인 — GET /
 app.get('/', (req, res) => {
@@ -22,7 +22,7 @@ app.get('/', (req, res) => {
 
 // ② 메뉴 목록 — GET /menus, 값으로 거르기 — GET /menus?max=4500
 app.get('/menus', (req, res) => {
-  const { max } = req.TODO 2;
+  const { max } = req.query;
   const found = max
     ? menus.filter((m) => m.price <= Number(max))
     : menus;
@@ -30,8 +30,8 @@ app.get('/menus', (req, res) => {
 });
 
 // ③ 메뉴 하나 — GET /menus/2
-app.get('/menus/TODO 3', (req, res) => {
-  const menu = menus.find((m) => m.id === Number(req.TODO 4.id));
+app.get('/menus/:id', (req, res) => {
+  const menu = menus.find((m) => m.id === Number(req.params.id));
   if (!menu) {
     return res.status(404).json({
       message: '메뉴를 찾을 수 없습니다',
@@ -46,7 +46,7 @@ app.get('/orders', (req, res) => {
 });
 
 // ⑤ 주문하기 — POST /orders (본문은 담은 메뉴의 번호 {"items":[3,5]})
-app.TODO 5('/orders', (req, res) => {
+app.post('/orders', (req, res) => {
   const { items } = req.body;
   if (!items || items.length === 0) {
     return res.status(400).json({ message: '담은 메뉴가 없습니다' });
@@ -64,7 +64,7 @@ app.TODO 5('/orders', (req, res) => {
     createdAt: new Date(),
   };
   orders.push(order);
-  res.status(TODO 6).json(order);
+  res.status(201).json(order);
 });
 
 app.listen(PORT, (error) => {
