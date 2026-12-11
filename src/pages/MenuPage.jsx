@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
-import MenuCard from "../components/MenuCard.jsx";
+import MenuCard from "../components/MenuCard.tsx";
 import useFetch from "../hooks/useFetch.js";
 import { categories } from "../data/categories.js";
-import { useCartStore } from "../stores/cartStore.js";
+import { useCartStore } from "../stores/cartStore.ts";
 
 // 분류 단추 — 고른 것과 아닌 것의 클래스를 통째로 적어 둡니다
 const chipOn = "rounded-full bg-amber-700 px-4 py-1.5 text-sm font-bold text-white";

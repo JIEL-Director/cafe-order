@@ -1,0 +1,12 @@
+{
+  "name": "cafe-types",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cafe.js"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

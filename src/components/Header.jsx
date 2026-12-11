@@ -1,7 +1,7 @@
 import { NavLink } from "react-router";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase.js";
-import { selectCartCount, useCartStore } from "../stores/cartStore.js";
+import { selectCartCount, useCartStore } from "../stores/cartStore.ts";
 import Button from "./Button.jsx";
 
 // 메뉴 링크 — [&.active]:는 NavLink가 지금 주소의 링크에 붙이는 active 클래스가 있을 때만

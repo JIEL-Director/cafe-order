@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import useFetch from "../hooks/useFetch.js";
-import { useCartStore } from "../stores/cartStore.js";
+import { useCartStore } from "../stores/cartStore.ts";
 import Button from "../components/Button.jsx";
 
 // 메뉴 하나(/menu/:id) — 주소의 :id로 어떤 메뉴인지 찾습니다

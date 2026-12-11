@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route } from "react-router";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase.js";
-import { selectCartCount, useCartStore } from "./stores/cartStore.js";
+import { selectCartCount, useCartStore } from "./stores/cartStore.ts";
 import Layout from "./components/Layout.jsx";
 import PrivateRoute from "./components/PrivateRoute.jsx";
 import MenuPage from "./pages/MenuPage.jsx";

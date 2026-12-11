@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { db } from "../firebase.js";
-import { selectCartTotal, useCartStore } from "../stores/cartStore.js";
+import { selectCartTotal, useCartStore } from "../stores/cartStore.ts";
 import Button from "../components/Button.jsx";
 
 // 장바구니(/cart) — 「주문하기」를 누르면 Firestore의 users/{내 uid}/orders에 주문 문서를 더합니다
