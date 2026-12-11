@@ -11,17 +11,17 @@ USE oz_cafe_v2;
 -- 분류 — 분류 이름은 이 표에만
 CREATE TABLE categories (
   id INT PRIMARY KEY,
-  name VARCHAR(10) NOT NULL TODO 1
+  name VARCHAR(10) NOT NULL UNIQUE
 );
 
 -- 메뉴 — 분류는 category_id로 가리키고, 이름 · 값 · 분류는 비울 수 없음
 CREATE TABLE menus (
   id INT PRIMARY KEY,
   name VARCHAR(50) NOT NULL UNIQUE,
-  price INT TODO 2,
+  price INT NOT NULL,
   category_id INT NOT NULL,
   description VARCHAR(100),
-  FOREIGN KEY (category_id) TODO 3 categories (id)
+  FOREIGN KEY (category_id) REFERENCES categories (id)
 );
 
 -- 주문 — total은 담긴 메뉴로 셀 수 있지만 목록에 바로 보이려고 적어 둔 값(비정규화)
@@ -36,8 +36,8 @@ CREATE TABLE order_items (
   order_id INT NOT NULL,
   menu_id INT NOT NULL,
   quantity INT NOT NULL,
-  TODO 4 (order_id, menu_id),
-  FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE TODO 5,
+  PRIMARY KEY (order_id, menu_id),
+  FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE,
   FOREIGN KEY (menu_id) REFERENCES menus (id)
 );
 
@@ -63,7 +63,7 @@ INSERT INTO order_items (order_id, menu_id, quantity) VALUES
 
 -- ① 메뉴와 분류 이름 — JOIN으로 이어 읽기
 SELECT m.name, c.name AS category, m.price
-FROM menus m JOIN categories c ON m.category_id = TODO 6
+FROM menus m JOIN categories c ON m.category_id = c.id
 ORDER BY m.id;
 
 -- ② 적어 둔 total과 담긴 메뉴로 센 합계 비교하기
