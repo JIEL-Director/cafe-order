@@ -34,4 +34,5 @@ npm run dev
 - [x] DAY47 카페 표를 다시 설계하기 — db/cafe_v2.sql(분류 표로 정규화 · 수량 · NOT NULL · 복합 기본키 · ON DELETE CASCADE)
 - [x] DAY48 메뉴판 파일 만들기 — server(Node.js) : fs · path로 public/menus.json 읽고 쓰기, ES 모듈 · npm scripts
 - [x] DAY49 매출 요약 만들기 — server/sales.js : async · await, Promise.all, try · catch(ENOENT)
-- [ ] DAY50 메뉴와 주문 API 만들기 — server/app.js(Express) : GET /menus · /menus/:id · ?max= · /orders, POST /orders
+- [x] DAY50 메뉴와 주문 API 만들기 — server/app.js(Express) : GET /menus · /menus/:id · ?max= · /orders, POST /orders
+- [ ] DAY51 미들웨어와 라우터 분리 — server : 요청 로그 · CORS · express.Router · 응답 형식 { data } · { error }

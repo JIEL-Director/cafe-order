@@ -1,70 +1,46 @@
-// server/app.js — 오즈 카페 API : 메뉴와 주문 라우트 (DAY50)
+// server/app.js — 오즈 카페 API : 미들웨어 · CORS · 라우터 (DAY51)
 import express from 'express';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
+import cors from 'cors';
+import logger from './middlewares/logger.js';
+import menusRouter from './routes/menus.js';
+import ordersRouter from './routes/orders.js';
 
 const app = express();
 const PORT = process.env.PORT || 8081;
 
-// 서버를 켤 때 메뉴와 주문 파일을 한 번 읽어 배열로 — 메모리에만 있음
-const menusPath = path.join('..', 'public', 'menus.json');
-const ordersPath = path.join('data', 'orders.json');
-const menus = JSON.parse(await readFile(menusPath, 'utf8'));
-const orders = JSON.parse(await readFile(ordersPath, 'utf8'));
+// 응답 헤더에서 X-Powered-By: Express를 빼기
+app.disable('x-powered-by');
 
-// POST로 온 JSON 본문을 req.body에 넣는 줄 (미들웨어는 DAY 51)
-app.use(express.json());
+// ① 요청 로그 — 모든 요청이 맨 먼저 지나감
+app.use(logger);
 
-// ① 서버 확인 — GET /
+// ② CORS — 카페 앱 개발 서버(npm run dev)의 JavaScript만 응답을 읽게
+app.use(cors({ origin: 'TODO 1' }));
+
+// ③ JSON 본문을 읽어 req.body에 — 10kb보다 크면 413
+app.use(express.json({ limit: '10kb' }));
+
+// ④ 서버 확인 — GET /
 app.get('/', (req, res) => {
-  res.send('오즈 카페 API');
+  res.json({ data: '오즈 카페 API' });
 });
 
-// ② 메뉴 목록 — GET /menus, 값으로 거르기 — GET /menus?max=4500
-app.get('/menus', (req, res) => {
-  const { max } = req.query;
-  const found = max
-    ? menus.filter((m) => m.price <= Number(max))
-    : menus;
-  res.json(found);
+// ⑤ /menus는 메뉴 라우터, /orders는 주문 라우터로
+app.use('/menus', menusRouter);
+app.use('TODO 2', ordersRouter);
+
+// ⑥ 위에서 아무도 응답하지 않은 요청 — 없는 주소
+app.use((req, res) => {
+  res.status(404).json({ error: { message: '없는 주소입니다' } });
 });
 
-// ③ 메뉴 하나 — GET /menus/2
-app.get('/menus/:id', (req, res) => {
-  const menu = menus.find((m) => m.id === Number(req.params.id));
-  if (!menu) {
-    return res.status(404).json({
-      message: '메뉴를 찾을 수 없습니다',
-    });
-  }
-  res.json(menu);
-});
-
-// ④ 주문 목록 — GET /orders
-app.get('/orders', (req, res) => {
-  res.json(orders);
-});
-
-// ⑤ 주문하기 — POST /orders (본문은 담은 메뉴의 번호 {"items":[3,5]})
-app.post('/orders', (req, res) => {
-  const { items } = req.body;
-  if (!items || items.length === 0) {
-    return res.status(400).json({ message: '담은 메뉴가 없습니다' });
-  }
-  const picked = items.map((id) => menus.find((m) => m.id === id));
-  if (picked.some((menu) => menu === undefined)) {
-    return res.status(400).json({ message: '없는 메뉴가 있습니다' });
-  }
-  // 합계는 보낸 값이 아니라 서버의 메뉴 값으로 셈
-  const total = picked.reduce((sum, menu) => sum + menu.price, 0);
-  const order = {
-    id: orders.length + 1,
-    items: items,
-    total: total,
-    createdAt: new Date(),
-  };
-  orders.push(order);
-  res.status(201).json(order);
+// ⑦ 오류 처리 — 매개변수 넷, 스택은 서버 터미널에만
+app.use((TODO 3, req, res, next) => {
+  console.error(err.stack);
+  const status = err.status || 500;
+  const message =
+    status < 500 ? err.message : '서버에서 오류가 났습니다';
+  res.status(status).json({ error: { message } });
 });
 
 app.listen(PORT, (error) => {
