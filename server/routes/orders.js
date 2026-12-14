@@ -2,7 +2,7 @@
 import express from 'express';
 import { menus, orders } from '../data.js';
 
-const router = express.TODO 4();
+const router = express.Router();
 
 // ① 주문 목록 — GET /orders
 router.get('/', (req, res) => {
@@ -37,7 +37,7 @@ router.post('/', (req, res) => {
 });
 
 // ③ 주문 취소 — DELETE /orders/3 (204는 본문 없이)
-router.TODO 5('/:id', (req, res) => {
+router.delete('/:id', (req, res) => {
   const id = Number(req.params.id);
   const index = orders.findIndex((o) => o.id === id);
   if (index === -1) {
@@ -46,7 +46,7 @@ router.TODO 5('/:id', (req, res) => {
     });
   }
   orders.splice(index, 1);
-  res.status(TODO 6).end();
+  res.status(204).end();
 });
 
 export default router;
