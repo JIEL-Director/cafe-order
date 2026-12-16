@@ -1,12 +1,18 @@
-// server/routes/menus.js — 메뉴 라우터 : /menus 주소 (DAY51)
+// server/routes/menus.ts — 메뉴 라우터 : /menus 주소 (DAY53)
 import express from 'express';
-import { menus } from '../data.js';
+import { Menu } from '../models.ts';
 
 const router = express.Router();
 
+// 요청 본문의 모양 — 보내는 쪽이 칸을 빠뜨릴 수 있어 ?(없을 수 있음)
+interface MenuBody {
+  price?: number;
+}
+
 // ① 메뉴 목록 — GET /menus, 값으로 거르기 — GET /menus?max=4500
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   const { max } = req.query;
+  const menus = await Menu.TODO 1({ order: [['id', 'ASC']] });
   const found = max
     ? menus.filter((m) => m.price <= Number(max))
     : menus;
@@ -14,8 +20,8 @@ router.get('/', (req, res) => {
 });
 
 // ② 메뉴 하나 — GET /menus/2
-router.get('/:id', (req, res) => {
-  const menu = menus.find((m) => m.id === Number(req.params.id));
+router.get('/:id', async (req, res) => {
+  const menu = await Menu.TODO 2(req.params.id);
   if (!menu) {
     return res.status(404).json({
       error: { message: '메뉴를 찾을 수 없습니다' },
@@ -25,20 +31,21 @@ router.get('/:id', (req, res) => {
 });
 
 // ③ 메뉴 값 고치기 — PATCH /menus/1 (본문은 {"price":4200})
-router.patch('/:id', (req, res) => {
-  const menu = menus.find((m) => m.id === Number(req.params.id));
+router.patch('/:id', async (req, res) => {
+  const menu = await Menu.findByPk(req.params.id);
   if (!menu) {
     return res.status(404).json({
       error: { message: '메뉴를 찾을 수 없습니다' },
     });
   }
-  const { price } = req.body ?? {};
+  const { price }: MenuBody = req.body ?? {};
   if (typeof price !== 'number' || price <= 0) {
     return res.status(400).json({
       error: { message: 'price는 0보다 큰 숫자여야 합니다' },
     });
   }
   menu.price = price;
+  await menu.save(); // 바뀐 칸만 UPDATE
   res.json({ data: menu });
 });
 

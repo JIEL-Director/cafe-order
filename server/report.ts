@@ -1,12 +1,13 @@
-// server/report.js — 메뉴 파일을 읽어 메뉴판 파일 쓰기 (DAY48)
+// server/report.ts — 메뉴 파일을 읽어 메뉴판 파일 쓰기 (DAY48)
 import fs from 'node:fs';
 import path from 'node:path';
-import { formatMenu } from './format.js';
+import { formatMenu } from './format.ts';
+import type { MenuItem } from './format.ts';
 
 // ① 읽기 — 카페 앱(React)이 쓰는 public/menus.json을 배열로
 const menusPath = path.join('..', 'public', 'menus.json');
 const text = fs.readFileSync(menusPath, 'utf8');
-const menus = JSON.parse(text);
+const menus: MenuItem[] = JSON.parse(text);
 console.log(`${menusPath}에서 메뉴 ${menus.length}가지를 읽었습니다`);
 
 // ② 메뉴 찍기
