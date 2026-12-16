@@ -1,0 +1,17 @@
+{
+  "name": "cafe-orm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --env-file=.env.local check.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "mysql2": "3.24.6",
+    "sequelize": "6.37.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

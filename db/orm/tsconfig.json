@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "esnext",                  // 최신 JavaScript 문법
+    "module": "nodenext",                // Node.js의 import 규칙
+    "strict": true,                      // 엄격한 타입 검사
+    "noEmit": true,                      // 검사만 — .js를 만들지 않음
+    "allowImportingTsExtensions": true,  // import에 .ts까지 적음
+    "erasableSyntaxOnly": true,          // node가 지울 수 있는 타입 문법만
+    "verbatimModuleSyntax": true,        // 타입만 가져올 때는 import type
+    "types": ["node"]                    // process 같은 Node.js의 타입
+  }
+}
