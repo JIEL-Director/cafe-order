@@ -12,7 +12,7 @@ interface MenuBody {
 // ① 메뉴 목록 — GET /menus, 값으로 거르기 — GET /menus?max=4500
 router.get('/', async (req, res) => {
   const { max } = req.query;
-  const menus = await Menu.TODO 1({ order: [['id', 'ASC']] });
+  const menus = await Menu.findAll({ order: [['id', 'ASC']] });
   const found = max
     ? menus.filter((m) => m.price <= Number(max))
     : menus;
@@ -21,7 +21,7 @@ router.get('/', async (req, res) => {
 
 // ② 메뉴 하나 — GET /menus/2
 router.get('/:id', async (req, res) => {
-  const menu = await Menu.TODO 2(req.params.id);
+  const menu = await Menu.findByPk(req.params.id);
   if (!menu) {
     return res.status(404).json({
       error: { message: '메뉴를 찾을 수 없습니다' },

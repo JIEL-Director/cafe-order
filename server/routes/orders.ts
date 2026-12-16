@@ -20,7 +20,7 @@ const withItems = {
 // ① 주문 목록 — GET /orders
 router.get('/', async (req, res) => {
   const orders = await Order.findAll({
-    TODO 3: withItems,
+    include: withItems,
     order: [['id', 'ASC'], [OrderItem, 'id', 'ASC']],
   });
   res.json({ data: orders });
@@ -49,8 +49,8 @@ router.post('/', async (req, res) => {
   // 합계는 보낸 값이 아니라 데이터베이스의 메뉴 값으로 셈
   const total = picked.reduce((sum, menu) => sum + menu.price, 0);
   // 주문 한 줄 → 담긴 메뉴마다 한 줄 (번호는 가장 큰 번호 + 1 — 표가 비면 null)
-  const maxId: number | null = await Order.TODO 4('id');
-  const order = await Order.TODO 5({
+  const maxId: number | null = await Order.max('id');
+  const order = await Order.create({
     id: (maxId ?? 0) + 1,
     total: total,
     created_at: new Date(),
@@ -79,7 +79,7 @@ router.delete('/:id', async (req, res) => {
     });
   }
   // 담긴 메뉴부터 지움 — order_items가 orders를 가리킴(외래키)
-  await OrderItem.TODO 6({ where: { order_id: order.id } });
+  await OrderItem.destroy({ where: { order_id: order.id } });
   await order.destroy();
   res.status(204).end();
 });
