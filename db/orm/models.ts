@@ -58,7 +58,7 @@ export interface OrderItemModel extends Model<
 }
 
 // 메뉴 — menus 표
-export const Menu = sequelize.TODO 1<MenuModel>('Menu', {
+export const Menu = sequelize.define<MenuModel>('Menu', {
   id: { type: DataTypes.INTEGER, primaryKey: true },
   name: { type: DataTypes.STRING(50), allowNull: false, unique: true },
   price: { type: DataTypes.INTEGER, allowNull: false },
@@ -81,7 +81,7 @@ export const OrderItem = sequelize.define<OrderItemModel>('OrderItem', {
 }, { tableName: 'order_items', timestamps: false });
 
 // 주문 하나에 담긴 메뉴 여럿 — order_items.order_id → orders.id
-Order.TODO 2(OrderItem, { foreignKey: 'order_id' });
+Order.hasMany(OrderItem, { foreignKey: 'order_id' });
 OrderItem.belongsTo(Order, { foreignKey: 'order_id' });
 // 담긴 메뉴가 어느 메뉴인지 — order_items.menu_id → menus.id
-OrderItem.TODO 3(Menu, { foreignKey: 'menu_id' });
+OrderItem.belongsTo(Menu, { foreignKey: 'menu_id' });

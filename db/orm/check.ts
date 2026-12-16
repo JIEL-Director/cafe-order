@@ -3,7 +3,7 @@
 import { sequelize, Menu, Order, OrderItem } from './models.ts';
 
 // ① 읽기 — 분류가 커피인 메뉴의 이름과 값
-const coffees = await Menu.TODO 4({
+const coffees = await Menu.findAll({
   attributes: ['name', 'price'],
   where: { category: '커피' },
 });
@@ -16,7 +16,7 @@ await Menu.create({
 });
 
 // ③ 고치기 — 8번 메뉴의 값을 3200원으로
-await Menu.TODO 5({ price: 3200 }, { where: { id: 8 } });
+await Menu.update({ price: 3200 }, { where: { id: 8 } });
 const lemon = await Menu.findByPk(8);   // 못 찾으면 null
 console.log(lemon?.price);
 
@@ -26,7 +26,7 @@ console.log(await Menu.count());
 
 // ⑤ 잇기 — 1번 주문에 담긴 메뉴의 이름과 값, 주문 합계
 const order = await Order.findByPk(1, {
-  TODO 6: { model: OrderItem, include: [Menu] },
+  include: { model: OrderItem, include: [Menu] },
   order: [[OrderItem, 'id', 'ASC']],   // 담긴 차례대로(ORDER BY)
 });
 order?.OrderItems?.forEach((item) => {
